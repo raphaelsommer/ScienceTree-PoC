@@ -27,7 +27,8 @@ function PersonaTag({ personaId }: { personaId: string }) {
 /** Rows previewing how `net` PAY is split by the bit's input shares. */
 function useSplitPreview(bit: Bit | undefined, amount: number) {
   return useMemo(() => {
-    const gross = Math.max(0, amount)
+    // Guard against a partial/invalid input (e.g. "-") making amount NaN → "NaN PAY".
+    const gross = Number.isFinite(amount) ? Math.max(0, amount) : 0
     const fee = +(gross * ECON.OPERATING_FEE).toFixed(2)
     const net = +(gross - fee).toFixed(2)
     const rows = (bit?.splits ?? []).map((s) => ({

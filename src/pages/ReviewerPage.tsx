@@ -26,11 +26,13 @@ export default function ReviewerPage() {
 
   const [selectedId, setSelectedId] = useState<string | null>(queued[0]?.id ?? null)
 
-  // Keep a valid selection: default to the first queued item; drop it once decided.
+  // Keep a valid selection. Stay on the selected review even after it's decided
+  // (so its "escrow released → earned REP-R/PCC" confirmation stays visible); only
+  // fall back to the first queued item when the selection no longer exists (e.g. reset).
   useEffect(() => {
-    if (selectedId && queued.some((r) => r.id === selectedId)) return
+    if (selectedId && reviews.some((r) => r.id === selectedId)) return
     setSelectedId(queued[0]?.id ?? null)
-  }, [queued, selectedId])
+  }, [reviews, queued, selectedId])
 
   return (
     <div className="animate-fade-up space-y-6">

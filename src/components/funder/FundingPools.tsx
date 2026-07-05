@@ -33,7 +33,8 @@ function FundPoolModal({ pool, onClose }: { pool: FundingPool; onClose: () => vo
   const fundPool = useLedger((s) => s.fundPool)
   const [amount, setAmount] = useState(1000)
 
-  const clamped = Math.max(0, Math.min(amount, myPay))
+  // Guard against a partial/invalid input (e.g. "-") making amount NaN → "Fund NaN PAY".
+  const clamped = Math.max(0, Math.min(Number.isFinite(amount) ? amount : 0, myPay))
   const canFund = clamped > 0
 
   return (
