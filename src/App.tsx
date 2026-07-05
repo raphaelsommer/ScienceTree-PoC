@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/AppShell'
+import { RoleGuard } from '@/components/RoleGuard'
 import LandingPage from '@/pages/LandingPage'
 import PublisherPage from '@/pages/PublisherPage'
 import BitDetailPage from '@/pages/BitDetailPage'
@@ -18,12 +19,40 @@ export default function App() {
       <Routes>
         <Route element={<AppShell />}>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/publisher" element={<PublisherPage />} />
+          <Route
+            path="/publisher"
+            element={
+              <RoleGuard role="contributor">
+                <PublisherPage />
+              </RoleGuard>
+            }
+          />
           <Route path="/bit/:id" element={<BitDetailPage />} />
-          <Route path="/review" element={<ReviewerPage />} />
-          <Route path="/tokens" element={<TokensPage />} />
+          <Route
+            path="/review"
+            element={
+              <RoleGuard role="reviewer">
+                <ReviewerPage />
+              </RoleGuard>
+            }
+          />
+          <Route
+            path="/tokens"
+            element={
+              <RoleGuard role="admin">
+                <TokensPage />
+              </RoleGuard>
+            }
+          />
           <Route path="/governance" element={<GovernancePage />} />
-          <Route path="/funding" element={<FunderPage />} />
+          <Route
+            path="/funding"
+            element={
+              <RoleGuard role="funder">
+                <FunderPage />
+              </RoleGuard>
+            }
+          />
           <Route path="/provenance" element={<ProvenancePage />} />
           <Route path="/ledger" element={<LedgerPage />} />
           <Route path="/wallet" element={<WalletPage />} />

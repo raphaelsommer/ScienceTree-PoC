@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { ChevronDown, RotateCcw, ShieldCheck } from 'lucide-react'
+import { ChevronDown, Lock, RotateCcw, ShieldCheck } from 'lucide-react'
 import { cn } from '@/lib/cn'
-import { NAV, NAV_GROUPS } from '@/lib/nav'
+import { NAV, type NavItem } from '@/lib/nav'
+import { ROLE_META } from '@/lib/roles'
 import { currentPersona, useLedger } from '@/store/ledger'
 
 function PersonaSwitcher() {
@@ -66,7 +67,61 @@ function PersonaSwitcher() {
   )
 }
 
+function NavRow({ item, locked }: { item: NavItem; locked?: boolean }) {
+  return (
+    <NavLink
+      to={item.path}
+      end={item.path === '/'}
+      title={locked ? `${item.label} — switch persona to act here` : item.hint}
+      className={({ isActive }) =>
+        cn(
+          'flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
+          isActive
+            ? 'bg-brand-500 text-white shadow-sm'
+            : locked
+              ? 'text-slate-400 hover:bg-slate-100'
+              : 'text-slate-600 hover:bg-slate-100',
+        )
+      }
+    >
+      {item.icon}
+      <span className="flex-1">{item.label}</span>
+      {locked && <Lock size={13} className="shrink-0 opacity-60" />}
+    </NavLink>
+  )
+}
+
+function NavSection({
+  title,
+  items,
+  locked,
+}: {
+  title: string
+  items: NavItem[]
+  locked?: boolean
+}) {
+  if (items.length === 0) return null
+  return (
+    <div>
+      <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        {title}
+      </div>
+      <div className="space-y-0.5">
+        {items.map((n) => (
+          <NavRow key={n.path} item={n} locked={locked} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Sidebar() {
+  const me = useLedger(currentPersona)
+  const workspaces = NAV.filter((n) => n.access === 'workspace')
+  const mine = workspaces.filter((n) => n.ownerRole === me.role)
+  const others = workspaces.filter((n) => n.ownerRole !== me.role)
+  const shared = NAV.filter((n) => n.access === 'shared')
+
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white/70 lg:flex">
       <div className="flex items-center gap-2.5 px-5 py-4">
@@ -78,33 +133,9 @@ function Sidebar() {
       </div>
 
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-3">
-        {NAV_GROUPS.map((group) => (
-          <div key={group}>
-            <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              {group}
-            </div>
-            <div className="space-y-0.5">
-              {NAV.filter((n) => n.group === group).map((n) => (
-                <NavLink
-                  key={n.path}
-                  to={n.path}
-                  end={n.path === '/'}
-                  className={({ isActive }) =>
-                    cn(
-                      'flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
-                      isActive
-                        ? 'bg-brand-500 text-white shadow-sm'
-                        : 'text-slate-600 hover:bg-slate-100',
-                    )
-                  }
-                >
-                  {n.icon}
-                  {n.label}
-                </NavLink>
-              ))}
-            </div>
-          </div>
-        ))}
+        <NavSection title={`${ROLE_META[me.role].label} workspace`} items={mine} />
+        <NavSection title="Everyone" items={shared} />
+        <NavSection title="Other roles" items={others} locked />
       </nav>
 
       <div className="border-t border-slate-100 px-5 py-3">
