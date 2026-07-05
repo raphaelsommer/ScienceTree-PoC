@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-[#FBFAF6] text-slate-800 antialiased;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Subtle "paper + canopy" backdrop that echoes the logo. */
+.st-canvas {
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(62, 124, 79, 0.06), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 0%, rgba(46, 110, 142, 0.07), transparent 55%);
+}
+
+@layer components {
+  .st-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .st-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+  }
+  .st-mono {
+    @apply font-mono text-[0.8rem];
+  }
+  .st-link {
+    @apply text-brand-600 underline-offset-2 hover:underline;
+  }
+}
+
+/* xyflow attribution tidy-up */
+.react-flow__attribution {
+  display: none;
+}
