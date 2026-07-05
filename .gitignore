@@ -9,3 +9,10 @@ dist-ssr
 .vite
 *.log
 *.tsbuildinfo
+
+# Local Claude Code config / plans / worktrees
+.claude/
+
+# Copyrighted sample PDFs are NOT redistributed — the demo uses the pre-split
+# data in src/data/sampleSplit.ts. Keep your local copies here, untracked.
+sample_pdfs/

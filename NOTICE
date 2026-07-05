@@ -1,0 +1,22 @@
+ScienceTree — Proof of Concept
+Copyright 2026 The ScienceTree Authors
+
+This product is developed as a student research proof-of-concept for the course
+"Faire Wertverteilung in Gemeinschaften (DLT / Token)" at DHBW Stuttgart
+(Prof. Dr. Sebastian Richter).
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this project except in compliance with the License. You may obtain a copy of the
+License in the LICENSE file or at http://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------------
+Notes on third-party material
+--------------------------------------------------------------------------------
+- The bundled logos in assets/ and public/ are project artwork.
+- The demo's "sample paper" is derived from, and cites, the following
+  copyrighted article (NOT redistributed here — referenced by DOI only):
+    Bisswang, N., Petrik, D., Richter, S., & Zimmermann, A. (2025).
+    "A Business Capability Map for Data-Value Creation."
+    Information Systems Management. https://doi.org/10.1080/10580530.2025.2506368
+  Only short factual excerpts / paraphrases appear in src/data/sampleSplit.ts
+  to demonstrate the "PDF -> ScienceBits" splitting feature.
